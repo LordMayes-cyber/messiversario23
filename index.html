@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1a12">
+  <title>23 meses · Octubre 2027</title>
+  <style>
+    :root{--wood:#5a3a26;--wood-dark:#3a2418;--bg:#2a1a12;--orange:#e07a3c;--mustard:#e8b04b;--cream:#f6ead6;--ink:#f6ead6;--muted:#c9b39a;--paper:#fbf3e4;
+      --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+    img{display:block;max-width:100%}button{font:inherit}
+    :focus-visible{outline:3px solid var(--mustard);outline-offset:4px}
+
+    .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;width:min(1120px,100%);margin:0 auto;padding:60px 20px}
+    .kicker{margin:0;color:var(--mustard);font:800 12px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    .hero h1{margin:14px 0 12px;font:400 clamp(40px,6.4vw,72px)/1.02 var(--serif)}
+    .hero h1 em{color:var(--orange)}
+    .lead{margin:0 0 26px;color:var(--muted);font:italic 19px/1.55 var(--serif)}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .play{border:0;border-radius:999px;padding:14px 26px;background:var(--orange);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 28px #e07a3c55}
+    .ghost{border:1px solid var(--muted);border-radius:999px;padding:14px 22px;background:transparent;color:var(--cream);cursor:pointer}
+    .eq{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:22px}
+    .eq i{width:6px;height:6px;background:var(--mustard);border-radius:2px}
+    body.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+    .eq i:nth-child(2){animation-delay:-.2s!important}.eq i:nth-child(3){animation-delay:-.5s!important}.eq i:nth-child(4){animation-delay:-.1s!important}.eq i:nth-child(5){animation-delay:-.7s!important}.eq i:nth-child(6){animation-delay:-.35s!important}
+    @keyframes eq{from{height:4px}to{height:30px}}
+
+    .deck{position:relative;aspect-ratio:1/0.82;border-radius:18px;background:linear-gradient(135deg,var(--wood),var(--wood-dark));box-shadow:0 30px 60px #0008,inset 0 2px 0 #ffffff22;padding:7%}
+    .platter{position:relative;width:78%;aspect-ratio:1;border-radius:50%;background:#111;box-shadow:0 10px 30px #0009}
+    .vinyl{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#161616 0 2px,#222 3px 4px);box-shadow:inset 0 0 0 2px #000}
+    .vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,#ffffff14 60deg,transparent 80deg 220deg,#ffffff10 240deg,transparent 260deg)}
+    .label{position:absolute;inset:32%;border-radius:50%;overflow:hidden;border:4px solid var(--orange)}
+    .label img{width:100%;height:100%;object-fit:cover}
+    .label::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ddd;box-shadow:0 0 0 2px #333}
+    body.playing .vinyl{animation:spin 1.8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .arm{position:absolute;right:9%;top:9%;width:10%;height:62%;transform-origin:50% 8%;transform:rotate(-28deg);transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
+    .arm::before{content:"";position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(#ccc,#777)}
+    .arm::after{content:"";position:absolute;left:50%;top:14px;width:6px;height:100%;margin-left:-3px;border-radius:3px;background:linear-gradient(90deg,#999,#eee,#999)}
+    .arm i{position:absolute;left:50%;bottom:-14%;width:22px;height:34px;margin-left:-11px;border-radius:4px;background:#333;z-index:2}
+    body.playing .arm{transform:rotate(4deg)}
+    .knobs{position:absolute;right:8%;bottom:9%;display:flex;gap:10px}
+    .knobs i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#eee,#888)}
+
+    section{padding:84px 16px}
+    .wrap{width:min(1080px,100%);margin:0 auto}
+    .title{text-align:center;max-width:640px;margin:0 auto 40px}
+    .title small{color:var(--mustard);font:800 11px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    .title h2{margin:10px 0;font:400 clamp(32px,5vw,48px)/1.1 var(--serif)}
+    .title p{margin:0;color:var(--muted)}
+
+    /* Estante de discos */
+    .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px;padding-bottom:20px;border-bottom:14px solid var(--wood);box-shadow:0 14px 0 var(--wood-dark)}
+    .album{position:relative;cursor:pointer;border:0;padding:0;background:none;color:inherit;text-align:left}
+    .album .sleeve{position:relative;z-index:2;aspect-ratio:1;overflow:hidden;box-shadow:0 12px 24px #0007;transition:transform .5s}
+    .album img{width:100%;height:100%;object-fit:cover}
+    .album .disc{position:absolute;top:4%;left:4%;width:92%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#151515 0 2px,#242424 3px 4px);transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+    .album .disc::after{content:"";position:absolute;inset:35%;border-radius:50%;background:var(--c)}
+    .album:hover .disc,.album:focus-visible .disc{transform:translateX(34%) rotate(90deg)}
+    .album .meta{margin-top:10px}
+    .album b{display:block;font:400 19px/1.2 var(--serif)}
+    .album span{color:var(--muted);font-size:13px}
+
+    .viewer{border:0;padding:0;background:transparent;max-width:92vw}
+    .viewer::backdrop{background:#1a100ce8}
+    .viewer img{max-height:80vh;width:auto;margin:auto;box-shadow:0 20px 50px #000}
+    .viewer p{text-align:center;color:var(--cream);font:italic 18px var(--serif)}
+    .viewer button{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:10px 20px;background:var(--cream);cursor:pointer;font-weight:700}
+
+    /* Notas del disco */
+    .liner{display:grid;grid-template-columns:280px 1fr;gap:0;width:min(940px,100%);margin:0 auto;background:var(--paper);color:#3a2418;box-shadow:0 30px 60px #0008}
+    .tracks{padding:30px 26px;background:var(--orange);color:#fff}
+    .tracks h4{margin:0 0 16px;font:800 12px var(--sans);letter-spacing:.25em;text-transform:uppercase}
+    .tracks ol{margin:0;padding-left:20px;font:16px/2 var(--serif)}
+    .tracks small{display:block;margin-top:20px;opacity:.85;font-size:12px}
+    .notes{padding:clamp(28px,5vw,50px)}
+    .notes .date{margin:0 0 6px;color:var(--orange);font:800 11px var(--sans);letter-spacing:.25em;text-transform:uppercase}
+    .notes h3{margin:0 0 22px;font:400 clamp(28px,4.5vw,40px)/1.15 var(--serif)}
+    .notes p{margin:0 0 16px;font:18px/1.85 var(--serif)}
+    .sign{text-align:right;color:var(--orange);font:italic 22px var(--serif)!important}
+    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.btns{justify-content:center}.eq{justify-content:center}.shelf{grid-template-columns:repeat(2,1fr)}.liner{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="kicker">Octubre · 2027 · 23 meses</p>
+      <h1>Nuestro disco,<br><em>lado A</em></h1>
+      <p class="lead">Veintitrés meses grabados en un solo vinilo. Ponga a sonar el disco y escuche nuestra canción.</p>
+      <div class="btns"><button class="play" type="button" id="play" aria-pressed="false">▶ Poner el disco</button><a class="ghost" href="#discos" style="text-decoration:none">Ver la colección</a></div>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="deck" aria-hidden="true">
+      <div class="platter"><div class="vinyl"><div class="label"><img src="img/1.jpeg" alt=""></div></div></div>
+      <div class="arm"><i></i></div>
+      <div class="knobs"><i></i><i></i></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="discos">
+      <div class="wrap">
+        <div class="title"><small>La colección</small><h2>Ocho discos, ocho recuerdos</h2><p>Pase el ratón para sacar el vinilo. Toque una portada para verla en grande.</p></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title"><small>Notas del disco</small><h2>Lo que dice la funda</h2></div>
+      <article class="liner">
+        <aside class="tracks">
+          <h4>Lista de canciones · Lado A</h4>
+          <ol><li>El día que la conocí</li><li>Mensajes de buenos días</li><li>Su risa (versión extendida)</li><li>Abrazo de cinco minutos</li><li>Paseo sin rumbo</li><li>Domingo en casa</li><li>Cuando me mira así</li><li>Casi dos años</li></ol>
+          <small>Producido por el amor · Grabado en vivo, todos los días</small>
+        </aside>
+        <div class="notes">
+          <p class="date">Octubre de 2027 · 23 meses</p>
+          <h3>Para la voz principal de mi vida</h3>
+          <p>Veintitrés meses juntos, y si nuestra historia fuera un disco, lo tendría siempre puesto. No me cansaría nunca de escucharlo: tiene canciones alegres, algunas lentas, una que otra que nos hizo llorar, y todas me gustan porque son nuestras.</p>
+          <p>Usted le puso ritmo a mis días. Su voz es la que más me gusta oír al despertar y la que me tranquiliza cuando todo hace ruido. Gracias por ser mi canción favorita y por dejarme ser parte de la suya.</p>
+          <p>Falta solo un mes para los dos años. Ya casi le damos la vuelta al disco, y tengo muchas ganas de saber cómo suena el lado B a su lado.</p>
+          <p>Feliz mesiversario, mi reina. La amo, y la amaría en cualquier canción.</p>
+          <p class="sign">Su fan número uno ♥</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>Hecho especialmente para usted · Octubre 2027 · Edición limitada a una sola copia</footer>
+  <dialog class="viewer" id="visor"><img id="vimg" src="" alt=""><p id="vtxt"></p><button type="button" id="cerrar">Cerrar</button></dialog>
+
+  <script>
+    // Estante
+    const nombres=[['Primer sencillo','Lado A · 2025'],['Acústico en casa','Sesiones íntimas'],['Risas en vivo','Grabado sin ensayar'],['Atardecer','Edición dorada'],['Besos','Versión remasterizada'],['De viaje','Canciones para carretera'],['Naturaleza','Grabado al aire libre'],['Hogar','El disco más largo']];
+    const colores=['#e07a3c','#e8b04b','#c95b4a','#7a9a6a','#d16a8a','#5f88a8','#9a7ac0','#e07a3c'];
+    const shelf=document.getElementById('shelf'),visor=document.getElementById('visor'),vimg=document.getElementById('vimg'),vtxt=document.getElementById('vtxt');
+    nombres.forEach(([t,s],i)=>{const n=i+1,b=document.createElement('button');b.type='button';b.className='album';b.style.setProperty('--c',colores[i]);
+      b.innerHTML=`<div style="position:relative"><span class="disc"></span><div class="sleeve"><img src="img/${n}.jpeg" alt="Recuerdo ${n} de nosotros" loading="lazy"></div></div><div class="meta"><b>${t}</b><span>${s}</span></div>`;
+      b.onclick=()=>{vimg.src=`img/${n}.jpeg`;vimg.alt=`Recuerdo ${n} de nosotros`;vtxt.textContent=`${t} · ${s}`;visor.showModal()};shelf.appendChild(b)});
+    document.getElementById('cerrar').onclick=()=>visor.close();visor.onclick=e=>{if(e.target===visor)visor.close()};
+
+    // Tocadiscos + melodía de caja de música (generada, sin archivos de audio)
+    let ac=null,loop=null,on=false;
+    const melodia=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
+    function nota(f,t){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);
+      g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)}
+    function sonar(){let t=ac.currentTime+.05;melodia.forEach((f,i)=>nota(f,t+i*.32));loop=setTimeout(sonar,melodia.length*320)}
+    const play=document.getElementById('play');
+    play.onclick=()=>{on=!on;document.body.classList.toggle('playing',on);play.setAttribute('aria-pressed',on);play.textContent=on?'❚❚ Pausar':'▶ Poner el disco';
+      clearTimeout(loop);if(ac){ac.close();ac=null}
+      if(on){ac=new (window.AudioContext||window.webkitAudioContext)();loop=setTimeout(sonar,900)}};
+  </script>
+</body>
+</html>
